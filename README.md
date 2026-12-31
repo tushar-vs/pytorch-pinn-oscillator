@@ -22,3 +22,14 @@ Subject to initial conditions:
 - `model.py` — `OscillatorPINN` network and composite IC + ODE residual loss.
 - `train.py` — Adam + CosineAnnealingLR trainer and validation plot exporter.
 - `requirements.txt` — Minimal PyTorch, NumPy, and Matplotlib stack.
+  
+
+## Composite Physics Loss
+
+$$\mathcal{L}(\theta) = w_{\text{IC}}\Big[(u_\theta(0) - u_0)^2 + (u'_\theta(0) - v_0)^2\Big] + w_{\text{phys}} \frac{1}{N_c} \sum_{i=1}^{N_c} \Big(\ddot{u}_\theta(t_i) + 2\zeta\omega_0 \dot{u}_\theta(t_i) + \omega_0^2 u_\theta(t_i)\Big)^2$$
+
+## Quick Start
+
+```bash
+pip install -r requirements.txt
+python train.py --epochs 8000 --colloc 300 --lr 1e-3
